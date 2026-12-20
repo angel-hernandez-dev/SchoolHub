@@ -1,0 +1,208 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Academico.Materias.IndexModel
+
+@{
+    ViewData["Title"] = "Gestión de Materias";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap');
+
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --bg-secondary: #f8fafc;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+        font-family: 'Epilogue', sans-serif;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+    }
+
+    .header-title h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0;
+    }
+
+    .btn-create {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+    }
+
+    .btn-create:hover {
+        transform: translateY(-2px);
+        color: white;
+        box-shadow: 0 6px 15px rgba(102, 126, 234, 0.35);
+    }
+
+    /* TABLA ESTILIZADA */
+    .table-container {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 0.75rem;
+    }
+
+    .custom-table th {
+        color: var(--text-secondary);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        padding: 1rem;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .custom-table tbody tr {
+        transition: all 0.2s;
+        background: #fff;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: #f1f5f9;
+        transform: scale(1.005);
+    }
+
+    .custom-table td {
+        padding: 1.25rem 1rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* BADGES */
+    .badge-info {
+        background: #e0e7ff;
+        color: #4338ca;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .badge-section {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    /* ACCIONES */
+    .action-links {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .action-btn {
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: 0.2s;
+        color: var(--text-secondary);
+    }
+
+    .edit-btn:hover { color: #2563eb; background: #dbeafe; }
+    .delete-btn:hover { color: #dc2626; background: #fee2e2; }
+
+</style>
+
+
+<div class="container py-5">
+    <div class="page-header">
+        <div class="header-title">
+            <h1>Materias Académicas</h1>
+            <p class="text-muted m-0">Listado de asignaturas registradas en el sistema</p>
+        </div>
+        @* Corregido: asp-page="Crear" para que te lleve al formulario *@
+        <a asp-page="./Crear" class="btn-create">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Nueva Materia
+        </a>
+    </div>
+
+    <div class="table-container">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre de la Materia</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @* CAMBIO CLAVE: Aquí debe decir Model.Materia (o Materias si lo cambiaste en el .cs) *@
+                @foreach (var item in Model.Materias)
+                {
+                    <tr>
+                        <td>
+                            <span class="text-secondary fw-bold">#@item.IdMateria</span>
+                        </td>
+                        <td>
+                            <div class="fw-bold" style="font-size: 1.1rem; color: var(--text-primary);">
+                                @item.Nombre
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-links justify-content-center">
+                                <a asp-page="./Edit" asp-route-id="@item.IdMateria" class="action-btn edit-btn" title="Editar">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 113 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </a>
+                                <a asp-page="./Delete" asp-route-id="@item.IdMateria" class="action-btn delete-btn" title="Eliminar">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @* CAMBIO CLAVE: Verificar si la lista tiene datos *@
+        @if (!Model.Materias.Any())
+        {
+            <div class="text-center py-5">
+                <svg width="50" height="50" fill="none" stroke="#cbd5e1" stroke-width="1.5" viewBox="0 0 24 24" class="mb-3">
+                    <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <p class="text-muted">No se encontraron materias en la base de datos.</p>
+            </div>
+        }
+    </div>
+</div>
+

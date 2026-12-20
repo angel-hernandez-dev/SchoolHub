@@ -1,0 +1,480 @@
+﻿@page
+@model SchoolHub.Pages.Profesor.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard Profesor";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SchoolHub · Profesor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --navy:   #0b1120;
+            --panel:  #111827;
+            --card:   #1a2236;
+            --accent: #4f8ef7;
+            --violet: #7c5cfc;
+            --teal:   #22d3b8;
+            --amber:  #f59e0b;
+            --danger: #ef4444;
+            --text:   #e2e8f0;
+            --muted:  #64748b;
+            --border: rgba(255,255,255,.07);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--navy);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 28px 20px;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 36px;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-logo .dot {
+            width: 10px; height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        .nav-label {
+            font-size: .68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--muted);
+            margin-bottom: 10px;
+            padding-left: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 500;
+            transition: all .2s;
+            margin-bottom: 4px;
+        }
+
+        .nav-item:hover { background: var(--card); color: var(--text); }
+        .nav-item.active { background: var(--accent); color: #fff; box-shadow: 0 4px 16px rgba(79,142,247,.35); }
+        .nav-item i { font-size: 1.1rem; }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: var(--card);
+        }
+
+        .avatar {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--accent), var(--violet));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-info .name { font-size: .85rem; font-weight: 600; color: var(--text); }
+        .user-info .role { font-size: .72rem; color: var(--muted); }
+
+        /* ─── MAIN ─── */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            padding: 36px 40px;
+            min-height: 100vh;
+        }
+
+        /* ─── TOPBAR ─── */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 36px;
+        }
+
+        .topbar h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .topbar h1 span { color: var(--accent); }
+        .topbar p { color: var(--muted); margin-top: 4px; font-size: .9rem; }
+
+        .badge-año {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: .8rem;
+            color: var(--teal);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        /* ─── KPI CARDS ─── */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s;
+        }
+
+        .kpi-card:hover { transform: translateY(-3px); }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+        }
+
+        .kpi-card.blue::before  { background: var(--accent); }
+        .kpi-card.violet::before { background: var(--violet); }
+        .kpi-card.teal::before  { background: var(--teal); }
+        .kpi-card.amber::before { background: var(--amber); }
+
+        .kpi-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+        }
+
+        .kpi-card.blue  .kpi-icon { background: rgba(79,142,247,.15); color: var(--accent); }
+        .kpi-card.violet .kpi-icon { background: rgba(124,92,252,.15); color: var(--violet); }
+        .kpi-card.teal  .kpi-icon { background: rgba(34,211,184,.15);  color: var(--teal); }
+        .kpi-card.amber .kpi-icon { background: rgba(245,158,11,.15);  color: var(--amber); }
+
+        .kpi-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .kpi-label { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+        /* ─── BOTTOM GRID ─── */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i { color: var(--accent); }
+
+        /* ─── TABLE ─── */
+        table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+        thead th {
+            color: var(--muted);
+            font-weight: 600;
+            text-align: left;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+        tbody tr { border-bottom: 1px solid var(--border); }
+        tbody tr:last-child { border-bottom: none; }
+        tbody td { padding: 12px 0; color: var(--text); }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 600;
+        }
+
+        .pill.green  { background: rgba(34,197,94,.12);  color: #4ade80; }
+        .pill.red    { background: rgba(239,68,68,.12);  color: #f87171; }
+        .pill.yellow { background: rgba(245,158,11,.12); color: #fbbf24; }
+
+        /* ─── MATERIA LIST ─── */
+        .materia-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .materia-item:last-child { border-bottom: none; }
+
+        .materia-name {
+            display: flex; align-items: center; gap: 10px;
+            font-size: .88rem; font-weight: 500;
+        }
+
+        .materia-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+        }
+
+        .materia-meta { font-size: .78rem; color: var(--muted); }
+
+        /* ─── LOGOUT BTN ─── */
+        .btn-logout {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .88rem;
+            margin-top: 8px;
+            transition: all .2s;
+        }
+        .btn-logout:hover { background: rgba(239,68,68,.1); color: var(--danger); }
+
+        @@media (max-width: 1100px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .bottom-grid { grid-template-columns: 1fr; }
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="dot"></span>
+            SchoolHub
+        </div>
+
+        <div class="nav-label">Menú</div>
+
+        <a href="/Profesor/Dashboard" class="nav-item active">
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+        <a href="/Profesor/Calificaciones" class="nav-item">
+            <i class="bi bi-journal-text"></i> Calificaciones
+        </a>
+        <a href="/Profesor/Asistencias" class="nav-item">
+            <i class="bi bi-calendar-check"></i> Asistencias
+        </a>
+        <a href="/Profesor/MisAsignaciones" class="nav-item">
+            <i class="bi bi-person-workspace"></i> Mis Asignaciones
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="user-card">
+                <div class="avatar">@(Model.NombreProfesor?.Substring(0, 1).ToUpper() ?? "P")</div>
+                <div class="user-info">
+                    <div class="name">@Model.NombreProfesor</div>
+                    <div class="role">Profesor</div>
+                </div>
+            </div>
+            ¡<form method="post" asp-page-handler="CerrarSesion">
+            <a href="/Login/Login" class="btn-logout">
+                <i class="bi bi-box-arrow-left"></i> Cerrar sesión
+            </a>
+        </form>
+        </div>
+    </aside>
+
+    <!-- ═══ MAIN ═══ -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div>
+                <h1>Buen día, <span>@Model.NombreProfesor?.Split(' ')[0]</span> 👋</h1>
+                <p>Aquí tienes el resumen de tu actividad docente</p>
+            </div>
+            <div class="badge-año">
+                <i class="bi bi-calendar2-week"></i>
+                Año escolar @Model.AñoActivo
+            </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+            <div class="kpi-card blue">
+                <div class="kpi-icon"><i class="bi bi-book-half"></i></div>
+                <div class="kpi-value">@Model.TotalMaterias</div>
+                <div class="kpi-label">Materias asignadas</div>
+            </div>
+            <div class="kpi-card violet">
+                <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+                <div class="kpi-value">@Model.TotalEstudiantes</div>
+                <div class="kpi-label">Estudiantes en mis secciones</div>
+            </div>
+            <div class="kpi-card teal">
+                <div class="kpi-icon"><i class="bi bi-patch-check-fill"></i></div>
+                <div class="kpi-value">@Model.CalificacionesRegistradas</div>
+                <div class="kpi-label">Calificaciones registradas</div>
+            </div>
+            <div class="kpi-card amber">
+                <div class="kpi-icon"><i class="bi bi-calendar3"></i></div>
+                <div class="kpi-value">@Model.AsistenciasHoy</div>
+                <div class="kpi-label">Asistencias tomadas hoy</div>
+            </div>
+        </div>
+
+        <!-- BOTTOM GRID -->
+        <div class="bottom-grid">
+
+            <!-- MIS MATERIAS -->
+            <div class="section-card">
+                <div class="section-title">
+                    <i class="bi bi-layers-half"></i> Mis Materias y Secciones
+                </div>
+                @if (Model.Asignaciones.Count == 0)
+                {
+                    <p style="color:var(--muted); font-size:.85rem;">No tienes asignaciones registradas.</p>
+                }
+                else
+                {
+                    @foreach (var (asig, i) in Model.Asignaciones.Select((a, i) => (a, i)))
+                    {
+                        string[] colores = { "#4f8ef7", "#7c5cfc", "#22d3b8", "#f59e0b", "#ef4444" };
+                        string color = colores[i % colores.Length];
+                        <div class="materia-item">
+                            <div class="materia-name">
+                                <span class="materia-dot" style="background:@color"></span>
+                                @asig.Materia
+                            </div>
+                            <div class="materia-meta">
+                                @asig.Grado · Sec. @asig.Seccion &nbsp;|&nbsp; @asig.Periodo
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            <!-- ASISTENCIAS RECIENTES -->
+            <div class="section-card">
+                <div class="section-title">
+                    <i class="bi bi-clock-history"></i> Asistencias Recientes
+                </div>
+                @if (Model.AsistenciasRecientes.Count == 0)
+                {
+                    <p style="color:var(--muted); font-size:.85rem;">No hay registros de asistencia recientes.</p>
+                }
+                else
+                {
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var a in Model.AsistenciasRecientes)
+                            {
+                                string cls = a.Estado == "Presente" ? "green" : a.Estado == "Ausente" ? "red" : "yellow";
+                                <tr>
+                                    <td>@a.NombreEstudiante</td>
+                                    <td>@a.Fecha.ToString("dd/MM/yyyy")</td>
+                                    <td><span class="pill @cls">@a.Estado</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

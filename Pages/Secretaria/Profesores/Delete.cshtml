@@ -1,0 +1,189 @@
+﻿@page
+@model SchoolHub.Pages.Secretaria.Profesores.DeleteModel
+
+@{
+    ViewData["Title"] = "Eliminar Profesor";
+    Layout = "_Layoutsecretaria";
+}
+
+<style>
+    :root {
+        --danger-gradient: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        --glass-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    body {
+        background-color: #f1f5f9;
+    }
+
+    .delete-card {
+        background: var(--glass-bg);
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(239, 68, 68, 0.1);
+        border: none;
+        overflow: hidden;
+        margin-top: 3rem;
+        animation: shake 0.5s ease-in-out;
+    }
+
+    @@keyframes shake {
+        0%, 100% { transform: translateY(0); }
+        25% { transform: translateY(-5px); }
+        75% { transform: translateY(5px); }
+    }
+
+    .delete-header {
+        background: var(--danger-gradient);
+        padding: 3rem;
+        color: white;
+        text-align: center;
+    }
+
+    .info-container {
+        padding: 2.5rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem;
+        border-bottom: 1px solid #f1f5f9;
+        transition: background 0.2s;
+    }
+
+    .info-row:hover {
+        background-color: #fffafb;
+    }
+
+    .info-label {
+        font-weight: 700;
+        color: #94a3b8;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #1e293b;
+        text-align: right;
+    }
+
+    .warning-box {
+        background-color: #fef2f2;
+        border: 1px solid #fee2e2;
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        color: #991b1b;
+    }
+
+    .btn-confirm-delete {
+        background: var(--danger-gradient);
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: all 0.3s;
+        width: 100%;
+    }
+
+    .btn-confirm-delete:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        color: white;
+    }
+
+    .back-btn {
+        color: #64748b;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        transition: 0.2s;
+    }
+
+    .back-btn:hover {
+        color: #1e293b;
+    }
+
+    .status-dot {
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 5px;
+    }
+</style>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="delete-card shadow">
+                <!-- Encabezado de Advertencia -->
+                <div class="delete-header">
+                    <div class="mb-3">
+                        <i class="bi bi-trash3-fill" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">¿Confirmar Eliminación?</h2>
+                    <p class="opacity-75 mb-0">Esta acción no se puede deshacer.</p>
+                </div>
+
+                <div class="info-container">
+                    <div class="warning-box d-flex align-items-center">
+                        <i class="bi bi-exclamation-octagon-fill fs-3 me-3"></i>
+                        <div>
+                            <strong>Atención:</strong> Estás a punto de eliminar al profesor 
+                            <span class="text-decoration-underline">@Model.Profesore.Nombre @Model.Profesore.Apellido</span> del sistema.
+                        </div>
+                    </div>
+
+                    <!-- Datos del Profesor -->
+                    <div class="mb-4">
+                        <div class="info-row">
+                            <span class="info-label">Especialidad</span>
+                            <span class="info-value">@Html.DisplayFor(model => model.Profesore.Especialidad)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Teléfono</span>
+                            <span class="info-value">@Html.DisplayFor(model => model.Profesore.Telefono)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Correo Electrónico</span>
+                            <span class="info-value">@Html.DisplayFor(model => model.Profesore.Correo)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Estado Actual</span>
+                            <span class="info-value">
+                                @{
+                                    var esActivo = Model.Profesore.Estado?.ToString() == "1";
+                                }
+                                <span class="status-dot @(esActivo ? "bg-success" : "bg-warning")"></span>
+                                @(esActivo ? "Activo" : "Inactivo")
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Acciones -->
+                    <form method="post" class="mt-4">
+                        <input type="hidden" asp-for="Profesore.IdProfesor" />
+                        
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-8">
+                                <button type="submit" class="btn btn-confirm-delete shadow-sm">
+                                    <i class="bi bi-person-x-fill me-2"></i>Eliminar permanentemente
+                                </button>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <a asp-page="./Index" class="back-btn">
+                                    <i class="bi bi-arrow-left me-2"></i>Cancelar
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

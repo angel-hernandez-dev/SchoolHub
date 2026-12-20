@@ -1,0 +1,38 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Academico.Secciones.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+        }
+        
+        <h1>Create</h1>
+        
+    <h4>Seccione</h4>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Seccione.IdGrado" class="control-label"></label>
+                <select asp-for="Seccione.IdGrado" class ="form-control" asp-items="ViewBag.IdGrado" ></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Seccione.Nombre" class="control-label"></label>
+                <input asp-for="Seccione.Nombre" class="form-control" />
+                <span asp-validation-for="Seccione.Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

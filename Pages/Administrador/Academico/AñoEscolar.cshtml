@@ -1,0 +1,285 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.AnosEscolares.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Años Escolares";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap');
+
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8fafc;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --border-color: #e2e8f0;
+        --shadow-lg: 0 10px 30px rgba(102, 126, 234, 0.12);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--bg-secondary);
+        font-family: 'Epilogue', sans-serif;
+    }
+
+    /* CONTENEDOR PRINCIPAL CON EFECTOS */
+    .page-wrapper {
+        min-height: 100vh;
+        padding: 3rem 2rem;
+        background: linear-gradient(135deg, #667eea05 0%, #764ba205 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-wrapper::before,
+    .page-wrapper::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        animation: float 25s ease-in-out infinite;
+    }
+
+    .page-wrapper::before {
+        top: -20%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(102,126,234,0.08) 0%, transparent 70%);
+    }
+
+    .page-wrapper::after {
+        bottom: -20%;
+        left: -10%;
+        width: 450px;
+        height: 450px;
+        background: radial-gradient(circle, rgba(118,75,162,0.06) 0%, transparent 70%);
+        animation-direction: reverse;
+    }
+
+    @@keyframes float {
+        0%,100% { transform: translate(0,0) rotate(0deg); }
+        50% { transform: translate(30px,30px) rotate(5deg); }
+    }
+
+    /* ANIMACIONES */
+    .container-custom {
+        max-width: 1100px;
+        margin: auto;
+        position: relative;
+        z-index: 1;
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+        background: var(--bg-primary);
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+        margin-bottom: 2rem;
+        animation: slideDown 0.6s ease-out;
+    }
+
+    @@keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .card-custom {
+        background: var(--bg-primary);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow-lg);
+        margin-bottom: 2rem;
+        animation: slideUp 0.6s ease-out 0.2s both;
+    }
+
+    .table-card {
+        background: var(--bg-primary);
+        border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        animation: slideUp 0.6s ease-out 0.3s both;
+    }
+
+    @@keyframes slideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* INPUT */
+    .input-group input {
+        border-radius: 10px 0 0 10px;
+    }
+
+    .input-group-text {
+        background: #f1f5f9;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* BOTÓN CON EFECTO */
+    .btn-success {
+        background: var(--success-gradient);
+        border: none;
+        border-radius: 0 10px 10px 0;
+        font-weight: 600;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .btn-success::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255,255,255,0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.6s;
+    }
+
+    .btn-success:hover::before {
+        width: 250px;
+        height: 250px;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+    }
+
+    /* TABLA */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    }
+
+    th, td {
+        padding: 1rem;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+        background: var(--bg-secondary);
+        transform: translateX(4px);
+    }
+
+    /* BADGES */
+    .badge-activo {
+        padding: 0.3rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-inactivo {
+        padding: 0.3rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background: #fee2e2;
+        color: #991b1b;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="container-custom">
+
+        <div class="header">
+            <h2>Años Escolares</h2>
+        </div>
+
+        <div class="card-custom">
+            <form method="post" asp-page-handler="AgregarAno">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Ej: 2025-2026" asp-for="NuevoAno.Año" required>
+
+                    <div class="input-group-text">
+                        <input type="checkbox" asp-for="ActivoCheck" /> Activo
+                    </div>
+
+                    <button class="btn btn-success" type="submit">
+                        Agregar Año Escolar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th>Activo</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var año in Model.AnosEscolares)
+                    {
+                        <tr>
+                            <td>@año.Año</td>
+
+                            <td>
+                                @if (año.Activo == 1)
+                                {
+                                    <span class="badge-activo">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-inactivo">Inactivo</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (año.Activo != 1)
+                                {
+                                    <form method="post" asp-page-handler="ActivarAno" asp-route-id="@año.IdAño">
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            Activar
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>

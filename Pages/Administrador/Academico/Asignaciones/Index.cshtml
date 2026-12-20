@@ -1,0 +1,189 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Academico.Asignaciones.IndexModel
+@{
+    ViewData["Title"] = "Panel de Control Académico";
+}
+
+<style>
+    :root {
+        --primary: #667eea;
+        --secondary: #764ba2;
+        --accent: #38bdf8;
+        --bg: #f8fafc;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        border: none;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .action-card {
+        background: white;
+        border-radius: 24px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        padding: 2rem;
+        height: 100%;
+    }
+
+        .action-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+    .icon-shape {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        border-radius: 12px;
+        border: none;
+        padding: 10px 20px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Encabezado -->
+    <div class="row mb-5 align-items-center">
+        <div class="col">
+            <h1 class="fw-bold text-dark">Gestión Académica Central</h1>
+            <p class="text-muted">Administre inscripciones, cargas docentes y estructura escolar.</p>
+        </div>
+        <div class="col-auto">
+            <span class="badge bg-soft-primary text-primary p-2">Periodo Actual: 2025-2026</span>
+        </div>
+    </div>
+
+    <!-- Indicadores Rápidos -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stat-card d-flex align-items-center">
+                <div class="icon-shape bg-light-primary text-primary me-3 mb-0">
+                    <i class="bi bi-people-fill fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-0">Docentes Asignados</h6>
+                    <h3 class="fw-bold mb-0">@Model.TotalAsignacionesDocentes</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card d-flex align-items-center">
+                <div class="icon-shape bg-light-success text-success me-3 mb-0">
+                    <i class="bi bi-person-check-fill fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-0">Estudiantes Inscritos</h6>
+                    <h3 class="fw-bold mb-0">@Model.TotalInscripciones</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card d-flex align-items-center">
+                <div class="icon-shape bg-light-info text-info me-3 mb-0">
+                    <i class="bi bi-book-half fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-muted mb-0">Materias Activas</h6>
+                    <h3 class="fw-bold mb-0">@Model.TotalMaterias</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acciones Principales -->
+    <h4 class="fw-bold mb-4">¿Qué desea gestionar hoy?</h4>
+    <div class="row g-4 mb-5">
+        <!-- Card 1: Carga Docente -->
+        <div class="col-md-4">
+            <a asp-page="./Administrador/Academico/Asignaciones/Crear" class="action-card">
+                <div class="icon-shape bg-primary text-white">
+                    <svg width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+                        <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z" />
+                    </svg>
+                </div>
+                <h5>Carga Docente</h5>
+                <p class="text-muted small">Asignar profesores a materias, grados y secciones específicas.</p>
+                <span class="text-primary fw-bold">Gestionar ahora →</span>
+            </a>
+        </div>
+
+        <!-- Card 2: Inscripciones -->
+        <div class="col-md-4">
+            <a asp-page="/Administrador/Academico/Asignaciones/InscripcionesCrear" class="action-card">
+                <div class="icon-shape bg-success text-white">
+                    <svg width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                        <path fill-rule="evenodd" d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14v2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 0 14.5v-11zm1.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5h-11z" />
+                    </svg>
+                </div>
+                <h5>Inscripciones</h5>
+                <p class="text-muted small">Registrar estudiantes en grados y secciones para el año escolar.</p>
+                <span class="text-success fw-bold">Inscribir ahora →</span>
+            </a>
+        </div>
+
+        <!-- Card 3: Especialidades -->
+        <div class="col-md-4">
+            <a asp-page="./ProfesorMateria/Index" class="action-card">
+                <div class="icon-shape bg-info text-white">
+                    <i class="bi bi-mortarboard-fill fs-4"></i>
+                </div>
+                <h5>Especialidades</h5>
+                <p class="text-muted small">Definir qué materias puede impartir cada profesor del centro.</p>
+                <span class="text-info fw-bold">Configurar →</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Tabla de Asignaciones Recientes -->
+    <div class="bg-white rounded-4 p-4 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold mb-0">Últimas Cargas Docentes</h5>
+            <a asp-page="./Asignaciones/Index" class="btn btn-sm btn-outline-primary">Ver todas</a>
+        </div>
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Profesor</th>
+                    <th>Materia</th>
+                    <th>Sección</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.AsignacionesRecientes)
+                {
+                    <tr>
+                        <td>@item.IdProfesorNavigation?.Nombre @item.IdProfesorNavigation?.Apellido</td>
+                        <td><span class="badge bg-soft-info text-info">@item.IdMateriaNavigation?.Nombre</span></td>
+                        <td>@item.IdSeccionNavigation?.Nombre</td>
+                        <td><span class="dot bg-success me-1"></span> Activo</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,178 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Profesores.EditModel
+
+@{
+    ViewData["Title"] = "Actualizar Profesor";
+}
+
+<style>
+    :root {
+        --edit-blue: #1e40af;
+        --accent-blue: #3b82f6;
+        --glass-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    body {
+        background-color: #f1f5f9;
+    }
+
+    .edit-card {
+        background: var(--glass-bg);
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: none;
+        overflow: hidden;
+        margin-top: 2rem;
+    }
+
+    .edit-header {
+        background: linear-gradient(135deg, var(--edit-blue) 0%, var(--accent-blue) 100%);
+        padding: 2.5rem;
+        color: white;
+        text-align: center;
+    }
+
+    .form-container {
+        padding: 2.5rem;
+    }
+
+    .form-label {
+        font-weight: 700;
+        color: #475569;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select {
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s;
+        background-color: #f8fafc;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background-color: white;
+        }
+
+    .btn-update {
+        background: linear-gradient(135deg, var(--edit-blue) 0%, var(--accent-blue) 100%);
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 12px;
+        font-weight: 700;
+        width: 100%;
+        transition: all 0.3s;
+    }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            color: white;
+        }
+
+    .back-link {
+        color: #64748b;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .back-link:hover {
+            color: var(--edit-blue);
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="edit-card shadow">
+                <!-- Encabezado -->
+                <div class="edit-header">
+                    <div class="mb-2">
+                        <i class="bi bi-pencil-square fs-1"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">Actualizar Perfil</h2>
+                    <p class="opacity-75 mb-0">Modificando datos del profesor: <strong>@Model.Profesore.Nombre @Model.Profesore.Apellido</strong></p>
+                </div>
+
+                <div class="form-container">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 rounded-3 mb-4"></div>
+                        <input type="hidden" asp-for="Profesore.IdProfesor" />
+
+                        <div class="row g-4">
+                            <!-- Nombre -->
+                            <div class="col-md-6">
+                                <label asp-for="Profesore.Nombre" class="form-label">Nombre</label>
+                                <input asp-for="Profesore.Nombre" class="form-control" />
+                                <span asp-validation-for="Profesore.Nombre" class="text-danger small fw-bold"></span>
+                            </div>
+
+                            <!-- Apellido -->
+                            <div class="col-md-6">
+                                <label asp-for="Profesore.Apellido" class="form-label">Apellido</label>
+                                <input asp-for="Profesore.Apellido" class="form-control" />
+                                <span asp-validation-for="Profesore.Apellido" class="text-danger small fw-bold"></span>
+                            </div>
+
+                            <!-- Especialidad -->
+                            <div class="col-12">
+                                <label asp-for="Profesore.Especialidad" class="form-label">Especialidad</label>
+                                <input asp-for="Profesore.Especialidad" class="form-control" />
+                                <span asp-validation-for="Profesore.Especialidad" class="text-danger small fw-bold"></span>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div class="col-md-6">
+                                <label asp-for="Profesore.Telefono" class="form-label">Teléfono</label>
+                                <input asp-for="Profesore.Telefono" class="form-control" />
+                                <span asp-validation-for="Profesore.Telefono" class="text-danger small fw-bold"></span>
+                            </div>
+
+                            <!-- Correo -->
+                            <div class="col-md-6">
+                                <label asp-for="Profesore.Correo" class="form-label">Correo Electrónico</label>
+                                <input asp-for="Profesore.Correo" class="form-control" />
+                                <span asp-validation-for="Profesore.Correo" class="text-danger small fw-bold"></span>
+                            </div>
+
+                            <!-- Estado (Mejorado a Selector) -->
+                            <div class="col-md-12">
+                                <label asp-for="Profesore.Estado" class="form-label">Estado del Docente</label>
+                                <select asp-for="Profesore.Estado" class="form-select">
+                                    <option value="1">Activo</option>
+                                    <option value="0">Inactivo</option>
+                                </select>
+                                <span asp-validation-for="Profesore.Estado" class="text-danger small fw-bold"></span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 d-flex flex-column align-items-center">
+                            <button type="submit" class="btn btn-update">
+                                <i class="bi bi-save me-2"></i>Guardar Cambios
+                            </button>
+                            
+                            <div class="mt-4">
+                                <a asp-page="./Index" class="back-link">
+                                    <i class="bi bi-arrow-left me-1"></i> Cancelar y volver
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

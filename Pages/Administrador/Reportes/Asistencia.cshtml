@@ -1,0 +1,187 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Reportes.Asistencia.IndexModel
+@{
+    ViewData["Title"] = "Reporte de Asistencia";
+}
+
+<style>
+    :root {
+        /* Un degradado coral/naranja para diferenciarlo del módulo académico */
+        --attendance-gradient: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        --glass-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    .report-container {
+        background: #f8fafc;
+        border-radius: 20px;
+        padding: 2rem;
+    }
+
+    .report-header {
+        background: var(--attendance-gradient);
+        border-radius: 15px;
+        padding: 2rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 20px rgba(225, 29, 72, 0.2);
+    }
+
+    .table-card {
+        background: var(--glass-bg);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+    }
+
+    .custom-table thead {
+        background-color: #fff1f2; /* Tono rojizo muy suave */
+        border-bottom: 2px solid #ffe4e6;
+    }
+
+    .custom-table th {
+        color: #be123c;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.025em;
+        padding: 1rem;
+    }
+
+    .custom-table td {
+        padding: 1rem;
+        vertical-align: middle;
+        color: #1e293b;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: #f8fafc;
+        transition: background 0.2s;
+    }
+
+    /* Estilos dinámicos para los estados de asistencia */
+    .status-badge {
+        font-weight: 600;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .status-presente { background: #dcfce7; color: #15803d; }
+    .status-ausente { background: #fee2e2; color: #b91c1c; }
+    .status-tarde { background: #fef3c7; color: #b45309; }
+
+    .icon-circle {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .date-text {
+        font-family: monospace;
+        font-size: 0.95rem;
+        color: #475569;
+        background: #f1f5f9;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="report-container shadow-sm mt-4">
+    <!-- Encabezado del Reporte -->
+    <div class="report-header d-flex justify-content-between align-items-center">
+        <div>
+            <div class="icon-circle">
+                <i class="bi bi-clock-history fs-4"></i>
+            </div>
+            <h2 class="fw-bold mb-0">🕒 Reporte de Asistencia</h2>
+            <p class="mb-0 opacity-75">Control y seguimiento de presencia estudiantil</p>
+        </div>
+        <div class="text-end d-none d-md-block">
+            <button class="btn btn-light fw-bold shadow-sm" onclick="window.print()">
+                <i class="bi bi-printer me-2 text-danger"></i>Imprimir Reporte
+            </button>
+        </div>
+    </div>
+
+    <!-- Tabla Estilizada -->
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table custom-table">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Fecha de Registro</th>
+                        <th>Estado de Asistencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Resultado != null && Model.Resultado.Any())
+                    {
+                        @foreach (var a in Model.Resultado)
+                        {
+                            <tr>
+                                <td class="fw-bold">
+                                    <i class="bi bi-person-fill me-2 text-secondary opacity-50"></i>
+                                    @a.IdEstudianteNavigation?.Nombre @a.IdEstudianteNavigation?.Apellido
+                                </td>
+                                <td>
+                                    <span class="date-text">
+                                        <i class="bi bi-calendar-event me-1"></i> @a.Fecha
+                                    </span>
+                                </td>
+                                <td>
+                                    @{
+                                        // Normalizamos el texto por si viene de base de datos como bool o string
+                                        var estadoTxt = a.Estado?.ToString() ?? "";
+                                        
+                                        if (estadoTxt == "Presente" || estadoTxt == "True")
+                                        {
+                                            <span class="status-badge status-presente">
+                                                <i class="bi bi-check-circle-fill"></i> Presente
+                                            </span>
+                                        }
+                                        else if (estadoTxt == "Tarde")
+                                        {
+                                            <span class="status-badge status-tarde">
+                                                <i class="bi bi-exclamation-circle-fill"></i> Tarde
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge status-ausente">
+                                                <i class="bi bi-x-circle-fill"></i> Ausente
+                                            </span>
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-5 text-muted">
+                                <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>
+                                No hay registros de asistencia disponibles.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

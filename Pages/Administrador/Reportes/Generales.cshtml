@@ -1,0 +1,145 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Reportes.Generales.IndexModel
+@{
+    ViewData["Title"] = "Dashboard General";
+}
+
+<style>
+    .stat-card {
+        border: none;
+        border-radius: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+
+    .card-icon-bg {
+        position: absolute;
+        right: -10px;
+        bottom: -10px;
+        font-size: 5rem;
+        opacity: 0.1;
+        transform: rotate(-15deg);
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 0;
+    }
+
+    .stat-label {
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        opacity: 0.8;
+    }
+
+    /* Colores personalizados para cada categoría */
+    .bg-students { background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%); color: white; }
+    .bg-teachers { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color: white; }
+    .bg-subjects { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; }
+    .bg-assigns { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+
+    .dashboard-title {
+        color: #1e293b;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    
+    .dashboard-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px;
+        height: 4px;
+        background: #6366f1;
+        border-radius: 2px;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="dashboard-title fw-bold">📊 Reporte General del Sistema</h2>
+            <p class="text-muted">Estado actual de la infraestructura educativa de SchoolHub</p>
+        </div>
+        <button class="btn btn-outline-primary fw-bold px-4 rounded-pill" onclick="window.print()">
+            <i class="bi bi-download me-2"></i>Exportar Resumen
+        </button>
+    </div>
+
+    <div class="row g-4">
+        <!-- Tarjeta Estudiantes -->
+        <div class="col-md-3">
+            <div class="card stat-card bg-students shadow-sm p-4">
+                <i class="bi bi-people card-icon-bg"></i>
+                <p class="stat-label mb-1">Estudiantes</p>
+                <h2 class="stat-value">@Model.TotalEstudiantes</h2>
+                <div class="mt-3">
+                    <span class="badge bg-white bg-opacity-25 rounded-pill">Activos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta Docentes -->
+        <div class="col-md-3">
+            <div class="card stat-card bg-teachers shadow-sm p-4">
+                <i class="bi bi-person-workspace card-icon-bg"></i>
+                <p class="stat-label mb-1">Docentes</p>
+                <h2 class="stat-value">@Model.TotalDocentes</h2>
+                <div class="mt-3">
+                    <span class="badge bg-white bg-opacity-25 rounded-pill">Cuerpo Docente</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta Materias -->
+        <div class="col-md-3">
+            <div class="card stat-card bg-subjects shadow-sm p-4">
+                <i class="bi bi-book card-icon-bg"></i>
+                <p class="stat-label mb-1">Materias</p>
+                <h2 class="stat-value">@Model.TotalMaterias</h2>
+                <div class="mt-3">
+                    <span class="badge bg-white bg-opacity-25 rounded-pill">Currículo</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta Asignaciones -->
+        <div class="col-md-3">
+            <div class="card stat-card bg-assigns shadow-sm p-4">
+                <i class="bi bi-calendar-check card-icon-bg"></i>
+                <p class="stat-label mb-1">Asignaciones</p>
+                <h2 class="stat-value">@Model.TotalAsignaciones</h2>
+                <div class="mt-3">
+                    <span class="badge bg-white bg-opacity-25 rounded-pill">Cargas Activas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección opcional: Gráfico o Tabla de Actividad Reciente -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 p-4" style="background-color: #f8fafc;">
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-3 me-3">
+                        <i class="bi bi-info-circle-fill text-primary fs-4"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">¿Sabías que...?</h5>
+                        <p class="text-muted mb-0">El ratio de atención actual es de **@(Model.TotalDocentes > 0 ? (Model.TotalEstudiantes / Model.TotalDocentes) : 0) estudiantes por profesor**.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,171 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Reportes.Academicos.IndexModel
+@{
+    ViewData["Title"] = "Reporte Académico";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --glass-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    .report-container {
+        background: #f8fafc;
+        min-height: 100vh;
+        padding-top: 2rem;
+    }
+
+    .report-card {
+        background: var(--glass-bg);
+        border-radius: 24px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .report-header {
+        background: var(--primary-gradient);
+        padding: 2rem;
+        color: white;
+    }
+
+    .table thead {
+        background-color: #f1f5f9;
+    }
+
+        .table thead th {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            border: none;
+            padding: 1.2rem;
+        }
+
+    .table tbody tr {
+        transition: all 0.2s;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+        .table tbody tr:hover {
+            background-color: #f8fafc;
+            transform: scale(1.002);
+        }
+
+    .table td {
+        padding: 1.2rem;
+        vertical-align: middle;
+        color: #334155;
+        border: none;
+    }
+
+    .badge-materia {
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .badge-grado {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+    }
+
+    .teacher-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .teacher-avatar {
+        width: 35px;
+        height: 35px;
+        background: #667eea;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+    }
+</style>
+
+<div class="report-container">
+    <div class="container">
+        <div class="report-card">
+            <!-- Encabezado del Reporte -->
+            <div class="report-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="fw-bold mb-1"><i class="bi bi-journal-check me-2"></i> Reporte de Carga Académica</h3>
+                    <p class="mb-0 opacity-75">Resumen detallado de asignaciones docentes y secciones</p>
+                </div>
+                <button onclick="window.print()" class="btn btn-light btn-sm fw-bold px-3">
+                    <i class="bi bi-printer me-2"></i>Imprimir
+                </button>
+            </div>
+
+            <!-- Tabla Estilizada -->
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Docente</th>
+                            <th>Materia</th>
+                            <th>Grado / Nivel</th>
+                            <th>Sección</th>
+                            <th class="text-center">Período</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in Model.Resultado)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="teacher-info">
+                                        <div class="teacher-avatar">
+                                            @a.IdProfesorNavigation?.Nombre?.Substring(0, 1)
+                                        </div>
+                                        <div>
+                                            <span class="fw-bold d-block">@a.IdProfesorNavigation?.Nombre @a.IdProfesorNavigation?.Apellido</span>
+                                            <small class="text-muted small">ID: #@a.IdProfesor</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge-materia">
+                                        @a.IdMateriaNavigation?.Nombre
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge-grado">
+                                        @a.IdSeccionNavigation?.IdGradoNavigation?.Nombre
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">
+                                        <i class="bi bi-door-closed me-1 text-muted"></i> @a.IdSeccionNavigation?.Nombre
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <span class="text-muted fw-medium">@a.Periodo</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pie de Reporte -->
+            <div class="p-3 bg-light border-top text-end">
+                <small class="text-muted">Total de asignaciones registradas: <strong>@Model.Resultado.Count</strong></small>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,188 @@
+﻿@page
+@model SchoolHub.Pages.Estudiantes.IndexModel
+
+@{
+    ViewData["Title"] = "Listado de Estudiantes";
+}
+
+<style>
+    :root {
+        --table-header-bg: #f8fafc;
+        --accent-color: #10b981;
+    }
+
+    body { background-color: #f1f5f9; }
+
+    .main-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        border: none;
+        padding: 2rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .btn-create {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+    .btn-create:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    .table {
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        margin-top: -10px;
+    }
+
+    .table thead th {
+        background: var(--table-header-bg);
+        border: none;
+        color: #64748b;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 1.2rem;
+        font-weight: 800;
+    }
+
+    .table tbody tr {
+        background: white;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .table tbody tr:hover {
+        transform: scale(1.005);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        background-color: #fcfcfc;
+    }
+
+    .table td {
+        padding: 1.2rem;
+        vertical-align: middle;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+        color: #334155;
+        font-size: 0.95rem;
+    }
+
+    .table td:first-child { border-left: 1px solid #f1f5f9; border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+    .table td:last-child { border-right: 1px solid #f1f5f9; border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
+
+    .action-btn {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        transition: all 0.2s;
+        margin: 0 2px;
+        text-decoration: none;
+    }
+
+    .btn-edit { background: #eff6ff; color: #2563eb; }
+    .btn-details { background: #f0fdf4; color: #16a34a; }
+    .btn-delete { background: #fff1f2; color: #e11d48; }
+
+    .action-btn:hover { transform: translateY(-2px); filter: brightness(0.9); }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="main-card">
+        <!-- Encabezado -->
+        <div class="page-header">
+            <div>
+                <h2 class="fw-bold text-dark mb-1">Gestión de Estudiantes</h2>
+                <p class="text-muted mb-0 small">Listado oficial de alumnos de SchoolHub</p>
+            </div>
+            <a asp-page="./Create" class="btn btn-create shadow-sm">
+                <i class="bi bi-plus-lg me-2"></i>Nuevo Registro
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Matrícula</th>
+                        <th>Estudiante</th>
+                        <th class="d-none d-md-table-cell">Fecha Nac.</th>
+                        <th class="d-none d-lg-table-cell">Contacto</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Estudiante) {
+                        <tr>
+                            <td class="fw-bold text-primary">
+                                @Html.DisplayFor(modelItem => item.Matricula)
+                            </td>
+                            <td>
+                                <div class="d-flex flex-column">
+                                    <span class="fw-bold">@item.Nombre @item.Apellido</span>
+                                    <span class="text-muted small">@item.Sexo</span>
+                                </div>
+                            </td>
+                            <td class="d-none d-md-table-cell text-muted">
+                                @(item.FechaNacimiento.HasValue ? item.FechaNacimiento.Value.ToString("dd/MM/yyyy") : "N/A")
+                            </td>
+                            <td class="d-none d-lg-table-cell">
+                                <div class="small">
+                                    <div><i class="bi bi-envelope me-1 text-primary"></i> @item.Correo</div>
+                                    <div class="text-muted"><i class="bi bi-telephone me-1"></i> @item.Telefono</div>
+                                </div>
+                            </td>
+                            <td>
+                                @{
+                                    var estadoStr = item.Estado?.ToString() ?? "0";
+                                    var badgeClass = estadoStr == "1" ? "bg-success text-white" : "bg-warning text-dark";
+                                    var estadoTexto = estadoStr == "1" ? "Activo" : "Inactivo";
+                                }
+                                <span class="badge-status @badgeClass">
+                                    @estadoTexto
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a asp-page="./Edit" asp-route-id="@item.IdEstudiante" class="action-btn btn-edit" title="Editar">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                                <a asp-page="./Details" asp-route-id="@item.IdEstudiante" class="action-btn btn-details" title="Detalles">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                                <a asp-page="./Delete" asp-route-id="@item.IdEstudiante" class="action-btn btn-delete" title="Eliminar">
+                                    <i class="bi bi-trash3-fill"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,90 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Academico.Asignaciones.CrearModel
+@{
+    ViewData["Title"] = "Nueva Asignación";
+}
+
+<style>
+    :root { --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .form-card { background: white; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 2.5rem; }
+    .form-control, .form-select { border-radius: 12px; padding: 0.75rem; border: 2px solid #edf2f7; }
+    .btn-save { background: var(--primary-gradient); color: white; border: none; border-radius: 12px; font-weight: 600; transition: 0.3s; }
+    .btn-save:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+</style>
+
+<div class="container py-5">
+    <div class="form-card mx-auto" style="max-width: 900px;">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Asignación de Carga Docente</h2>
+            <p class="text-muted">Vincule un profesor con una materia, grado y sección.</p>
+        </div>
+
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger mb-4 small"></div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Profesor</label>
+                    <select asp-for="Asignacion.IdProfesor" class="form-select" asp-items="Model.Docentes">
+                        <option value="">-- Seleccione un docente --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Materia</label>
+                    <select asp-for="Asignacion.IdMateria" class="form-select" asp-items="Model.Materias">
+                        <option value="">-- Seleccione materia --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Grado Académico</label>
+                    <select id="ddlGrado" asp-for="Asignacion.IdGrado" class="form-select" asp-items="Model.Grados">
+                        <option value="">-- Seleccione Grado --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Sección</label>
+                    <select id="ddlSeccion" asp-for="Asignacion.IdSeccion" name="Asignacion.IdSeccion" class="form-select">
+                        <option value="">-- Seleccione grado primero --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">Período Lectivo</label>
+                    <input asp-for="Asignacion.Periodo" class="form-control" placeholder="Ej: 2025-2026 / 1er Semestre" />
+                </div>
+            </div>
+
+            <div class="d-flex gap-3 mt-5">
+                <a asp-page="./Index" class="btn btn-light border flex-grow-1 py-3 fw-bold text-muted">Volver</a>
+                <button type="submit" class="btn btn-save flex-grow-1 py-3 fw-bold">Confirmar Asignación</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("ddlGrado").addEventListener("change", function () {
+            const idGrado = this.value;
+            const ddlSeccion = document.getElementById("ddlSeccion");
+            ddlSeccion.innerHTML = '<option value="">Cargando secciones...</option>';
+
+            if (idGrado) {
+                fetch(`?handler=SeccionesPorGrado&idGrado=${idGrado}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        ddlSeccion.innerHTML = '<option value="">-- Seleccione Sección --</option>';
+                        data.forEach(s => {
+                            let opt = document.createElement("option");
+                            opt.value = s.idSeccion;
+                            opt.text = s.nombre;
+                            ddlSeccion.add(opt);
+                        });
+                    });
+            }
+        });
+    </script>
+}

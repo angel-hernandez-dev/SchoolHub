@@ -1,0 +1,444 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Usuarios.Roles.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar Rol";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        --success-color: #10b981;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8fafc;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --border-color: #e2e8f0;
+        --danger-light: #fef2f2;
+        --danger-border: #fecaca;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0 20px 40px rgba(239, 68, 68, 0.15);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Epilogue', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        line-height: 1.6;
+    }
+
+    .container-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: linear-gradient(135deg, #ef444408 0%, #dc262608 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .container-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .container-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(30px, 30px);
+        }
+    }
+
+    .delete-card {
+        background: var(--bg-primary);
+        border-radius: 24px;
+        padding: 3rem;
+        width: 100%;
+        max-width: 550px;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        z-index: 1;
+        animation: slideUp 0.6s ease-out;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .delete-header {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .delete-icon {
+        width: 64px;
+        height: 64px;
+        background: var(--danger-gradient);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+        animation: scaleIn 0.5s ease-out 0.2s both;
+    }
+
+    @@keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .delete-icon svg {
+        width: 32px;
+        height: 32px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        background: var(--danger-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+        animation: slideUp 0.6s ease-out 0.1s both;
+    }
+
+    .subtitle {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        font-weight: 400;
+        animation: slideUp 0.6s ease-out 0.2s both;
+    }
+
+    .warning-banner {
+        background: var(--danger-light);
+        border: 2px solid var(--danger-border);
+        border-radius: 16px;
+        padding: 1.25rem;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: start;
+        gap: 1rem;
+        animation: slideUp 0.6s ease-out 0.3s both;
+    }
+
+    .warning-icon {
+        width: 24px;
+        height: 24px;
+        stroke: #ef4444;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .warning-text {
+        flex: 1;
+    }
+
+        .warning-text h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #991b1b;
+            margin-bottom: 0.25rem;
+        }
+
+        .warning-text p {
+            font-size: 0.9rem;
+            color: #dc2626;
+            margin: 0;
+        }
+
+    .info-section {
+        background: var(--bg-secondary);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        animation: slideUp 0.6s ease-out 0.4s both;
+    }
+
+    .info-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .info-title svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-secondary);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .info-item {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 1rem;
+        align-items: center;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 0.9rem;
+    }
+
+    .info-value {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        word-break: break-word;
+        background: white;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        font-weight: 500;
+    }
+
+    .role-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+        color: #5b21b6;
+        border: 1px solid #c4b5fd;
+    }
+
+        .role-badge svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    .button-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        animation: slideUp 0.6s ease-out 0.5s both;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        font-family: 'Epilogue', sans-serif;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+    .btn-danger {
+        background: var(--danger-gradient);
+        color: white;
+        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+    }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-danger:active {
+            transform: translateY(0);
+        }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--text-primary);
+        border: 2px solid var(--border-color);
+    }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--text-secondary);
+            transform: translateY(-2px);
+        }
+
+    .btn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Responsive */
+    @@media (max-width: 640px) {
+        .delete-card {
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+        }
+
+        .info-item {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .button-group {
+            flex-direction: column-reverse;
+        }
+    }
+</style>
+
+<div class="container-wrapper">
+    <div class="delete-card">
+        <div class="delete-header">
+            <div class="delete-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
+            <h1>Eliminar Rol</h1>
+            <p class="subtitle">Revise la información antes de confirmar</p>
+        </div>
+
+        <div class="warning-banner">
+            <svg class="warning-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <div class="warning-text">
+                <h3>¿Está seguro de eliminar este rol?</h3>
+                <p>Esta acción no se puede deshacer. Los usuarios asignados a este rol podrían verse afectados.</p>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+                Información del Rol
+            </div>
+            <div class="info-item">
+                <div class="info-label">@Html.DisplayNameFor(model => model.Role.Nombre)</div>
+                <div class="info-value">
+                    <span class="role-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                        @Html.DisplayFor(model => model.Role.Nombre)
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <form method="post">
+            <input type="hidden" asp-for="Role.IdRol" />
+            <div class="button-group">
+                <a asp-page="./Index" class="btn btn-secondary">
+                    <span>Cancelar</span>
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    <span>Eliminar Rol</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,221 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Academico.Materias.DeleteModel
+
+@{
+    ViewData["Title"] = "Eliminar Materia";
+}
+
+<style>
+@@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap');
+
+:root {
+    --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-lg: 0 20px 40px rgba(239, 68, 68, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Epilogue', sans-serif;
+    background: var(--bg-secondary);
+}
+
+/* WRAPPER */
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #ef444408, #dc262608);
+}
+
+/* CARD */
+.card-delete {
+    background: var(--bg-primary);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.6s ease-out;
+    text-align: center;
+}
+
+@@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ICON */
+.icon-danger {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.5rem;
+    background: var(--danger-gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.5s ease-out;
+}
+
+@@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.icon-danger svg {
+    width: 32px;
+    height: 32px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2.5;
+}
+
+/* TEXT */
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #dc2626;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* INFO BOX */
+.info-box {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.5s ease;
+}
+
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* LABEL */
+.label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.value {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+/* BUTTONS */
+.button-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    flex: 1;
+    padding: 0.85rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-danger {
+    background: var(--danger-gradient);
+    color: white;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-secondary);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@@media (max-width: 600px) {
+    .button-group {
+        flex-direction: column;
+    }
+}
+</style>
+
+<div class="wrapper">
+    <div class="card-delete">
+
+        <div class="icon-danger">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </div>
+
+        <h1>Eliminar Materia</h1>
+        <p class="subtitle">¿Estás seguro de que deseas eliminar este registro?</p>
+
+        <div class="info-box">
+            <div class="label">
+                @Html.DisplayNameFor(model => model.Materia.Nombre)
+            </div>
+            <div class="value">
+                @Html.DisplayFor(model => model.Materia.Nombre)
+            </div>
+        </div>
+
+        <form method="post">
+            <input type="hidden" asp-for="Materia.IdMateria" />
+
+            <div class="button-group">
+                <a asp-page="./Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                <input type="submit" value="Eliminar" class="btn btn-danger" />
+            </div>
+        </form>
+
+    </div>
+</div>

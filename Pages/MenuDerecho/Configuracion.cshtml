@@ -1,0 +1,77 @@
+﻿@page
+@model SchoolHub.Pages.Perfil.ConfiguracionModel
+
+@{
+    ViewData["Title"] = "Configuración de Cuenta";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">⚙️ Configuración de Cuenta</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <!-- MENSAJES -->
+                    @if (Model.Mensaje != null)
+                    {
+                        <div class="alert alert-success">@Model.Mensaje</div>
+                    }
+
+                    @if (Model.Error != null)
+                    {
+                        <div class="alert alert-danger">@Model.Error</div>
+                    }
+
+                    <!-- 🔐 CAMBIAR CONTRASEÑA -->
+                    <h5 class="mb-3">🔐 Cambiar Contraseña</h5>
+
+                    <form method="post" asp-page-handler="CambiarContrasena">
+
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña actual</label>
+                            <input type="password" asp-for="ContrasenaActual" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nueva contraseña</label>
+                            <input type="password" asp-for="NuevaContrasena" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Confirmar nueva contraseña</label>
+                            <input type="password" asp-for="ConfirmarContrasena" class="form-control" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-shield-lock"></i> Cambiar contraseña
+                        </button>
+                    </form>
+
+                    <hr class="my-4" />
+
+                    <!-- 🔴 CERRAR SESIÓN -->
+                    <h5 class="mb-3 text-danger">🚪 Cerrar Sesión</h5>
+
+                    <form method="post" asp-page-handler="CerrarSesion">
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

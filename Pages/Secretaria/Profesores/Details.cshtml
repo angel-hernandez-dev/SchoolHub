@@ -1,0 +1,185 @@
+﻿@page
+@model SchoolHub.Pages.Secretaria.Profesores.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalles del Profesor";
+    Layout = "_Layoutsecretaria";
+}
+
+<style>
+    :root {
+        --profile-blue: #1e3a8a;
+        --accent-blue: #3b82f6;
+        --glass-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    body {
+        background-color: #f1f5f9;
+    }
+
+    .profile-card {
+        background: var(--glass-bg);
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: none;
+        overflow: hidden;
+        margin-top: 2rem;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, var(--profile-blue) 0%, var(--accent-blue) 100%);
+        padding: 3rem 2rem;
+        color: white;
+        text-align: center;
+        position: relative;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: var(--profile-blue);
+        font-size: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .info-grid {
+        padding: 2.5rem;
+    }
+
+    .detail-item {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        border-radius: 16px;
+        background: #f8fafc;
+        transition: transform 0.2s;
+    }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+            background: #f1f5f9;
+        }
+
+    .detail-label {
+        font-weight: 700;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+
+    .detail-value {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 1.1rem;
+        display: block;
+    }
+
+    .status-pill {
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-top: 0.5rem;
+    }
+
+    .btn-edit-profile {
+        background: var(--profile-blue);
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+        .btn-edit-profile:hover {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+    .back-btn {
+        color: #64748b;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .back-btn:hover {
+            color: var(--profile-blue);
+        }
+</style>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="profile-card shadow">
+                <!-- Cabecera del Perfil -->
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">@Model.Profesore.Nombre @Model.Profesore.Apellido</h2>
+                    <p class="opacity-75 mb-0">@Model.Profesore.Especialidad</p>
+                    
+                    @{
+                        var esActivo = Model.Profesore.Estado?.ToString() == "1";
+                    }
+                    <span class="status-pill @(esActivo ? "bg-success text-white" : "bg-warning text-dark") shadow-sm">
+                        <i class="bi bi-circle-fill me-2 small"></i>@(esActivo ? "Personal Activo" : "En Pausa / Inactivo")
+                    </span>
+                </div>
+
+                <!-- Cuerpo de Información -->
+                <div class="info-grid">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <span class="detail-label">Nombre Completo</span>
+                                <span class="detail-value">@Model.Profesore.Nombre @Model.Profesore.Apellido</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <span class="detail-label">Especialidad</span>
+                                <span class="detail-value">@Model.Profesore.Especialidad</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <span class="detail-label">Teléfono</span>
+                                <span class="detail-value"><i class="bi bi-telephone me-2 text-primary"></i>@Model.Profesore.Telefono</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <span class="detail-label">Correo Institucional</span>
+                                <span class="detail-value"><i class="bi bi-envelope me-2 text-primary"></i>@Model.Profesore.Correo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a asp-page="./Index" class="back-btn">
+                            <i class="bi bi-arrow-left me-2"></i>Regresar al listado
+                        </a>
+                        <a asp-page="./Edit" asp-route-id="@Model.Profesore.IdProfesor" class="btn btn-edit-profile">
+                            <i class="bi bi-pencil-square me-2"></i>Editar Información
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,187 @@
+﻿@page
+@model SchoolHub.Pages.Estudiantes.CreateModel
+
+@{
+    ViewData["Title"] = "Nuevo Estudiante";
+}
+
+<style>
+    :root {
+        --student-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        --soft-bg: #f8fafc;
+    }
+
+    body {
+        background-color: var(--soft-bg);
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        border: none;
+        overflow: hidden;
+    }
+
+    .form-header {
+        background: var(--student-gradient);
+        padding: 2.5rem;
+        color: white;
+        text-align: center;
+    }
+
+    .form-body {
+        padding: 2.5rem;
+    }
+
+    .form-label {
+        font-weight: 700;
+        color: #475569;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        border: 2px solid #f1f5f9;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+    .btn-submit {
+        background: var(--student-gradient);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 1rem;
+        font-weight: 700;
+        transition: all 0.3s;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+
+    .icon-shape {
+        width: 60px;
+        height: 60px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="form-card mx-auto" style="max-width: 900px;">
+        <!-- Header -->
+        <div class="form-header">
+            <div class="icon-shape">
+                <i class="bi bi-person-plus-fill fs-2"></i>
+            </div>
+            <h2 class="fw-bold mb-0">Registro de Nuevo Estudiante</h2>
+            <p class="opacity-75 mb-0">Complete la información para dar de alta al alumno en el sistema</p>
+        </div>
+
+        <!-- Formulario -->
+        <div class="form-body">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 rounded-4 shadow-sm mb-4"></div>
+
+                <div class="row g-4">
+                    <!-- Columna 1: Datos Académicos/Identidad -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.Matricula" class="form-label">Matrícula</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-hash"></i></span>
+                                <input asp-for="Estudiante.Matricula" class="form-control" placeholder="Ej: 2024-0001" />
+                            </div>
+                            <span asp-validation-for="Estudiante.Matricula" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.Nombre" class="form-label">Nombres</label>
+                            <input asp-for="Estudiante.Nombre" class="form-control" placeholder="Nombre del estudiante" />
+                            <span asp-validation-for="Estudiante.Nombre" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.Apellido" class="form-label">Apellidos</label>
+                            <input asp-for="Estudiante.Apellido" class="form-control" placeholder="Apellidos del estudiante" />
+                            <span asp-validation-for="Estudiante.Apellido" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.Sexo" class="form-label">Sexo / Género</label>
+                            <select asp-for="Estudiante.Sexo" class="form-control">
+                                <option value="">Seleccione...</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Femenino</option>
+                                <option value="O">Otro</option>
+                            </select>
+                            <span asp-validation-for="Estudiante.Sexo" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Columna 2: Contacto y Personal -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.FechaNacimiento" class="form-label">Fecha de Nacimiento</label>
+                            <input asp-for="Estudiante.FechaNacimiento" type="date" class="form-control" />
+                            <span asp-validation-for="Estudiante.FechaNacimiento" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.Correo" class="form-label">Correo Electrónico</label>
+                            <input asp-for="Estudiante.Correo" type="email" class="form-control" placeholder="estudiante@ejemplo.com" />
+                            <span asp-validation-for="Estudiante.Correo" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.Telefono" class="form-label">Teléfono de Contacto</label>
+                            <input asp-for="Estudiante.Telefono" class="form-control" placeholder="000-000-0000" />
+                            <span asp-validation-for="Estudiante.Telefono" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Estudiante.Direccion" class="form-label">Dirección de Residencia</label>
+                            <input asp-for="Estudiante.Direccion" class="form-control" placeholder="Calle, Número, Ciudad..." />
+                            <span asp-validation-for="Estudiante.Direccion" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <a asp-page="Index" class="btn btn-light w-100 py-3 fw-bold border text-muted rounded-4">
+                            <i class="bi bi-arrow-left me-2"></i>Volver al Listado
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-submit w-100 py-3 shadow-sm">
+                            <i class="bi bi-save me-2"></i>Guardar Estudiante
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

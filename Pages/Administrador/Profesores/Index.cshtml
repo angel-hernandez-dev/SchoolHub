@@ -1,0 +1,190 @@
+﻿@page
+@model SchoolHub.Pages.Administrador.Profesores.IndexModel
+
+@{
+    ViewData["Title"] = "Gestión de Profesores";
+}
+
+<style>
+    :root {
+        --primary-blue: #1e40af;
+        --secondary-blue: #3b82f6;
+        --table-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    body {
+        background-color: #f1f5f9;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        padding: 2.5rem;
+        border-radius: 20px;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 25px rgba(30, 64, 175, 0.2);
+    }
+
+    .main-card {
+        background: var(--table-bg);
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table thead {
+        background-color: #f8fafc;
+    }
+
+    .table thead th {
+        border: none;
+        color: #64748b;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        padding: 1.25rem;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f5f9;
+        transform: scale(1.002);
+    }
+
+    .teacher-name {
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        font-weight: 800;
+    }
+
+    .btn-create {
+        background: white;
+        color: var(--primary-blue);
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .btn-create:hover {
+        background: #f8fafc;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        color: var(--secondary-blue);
+    }
+
+    .action-btn {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        margin: 0 2px;
+        transition: 0.2s;
+        text-decoration: none;
+    }
+
+    .btn-edit { background: #dbeafe; color: #1e40af; }
+    .btn-details { background: #f1f5f9; color: #475569; }
+    .btn-delete { background: #fee2e2; color: #b91c1c; }
+
+    .action-btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(0.95);
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Header de la Página -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="fw-bold mb-1"><i class="bi bi-people-fill me-3"></i>Profesores</h1>
+            <p class="mb-0 opacity-75">Panel de administración del cuerpo docente</p>
+        </div>
+        <a asp-page="Create" class="btn-create shadow-sm">
+            <i class="bi bi-plus-circle-fill me-2"></i>Nuevo Profesor
+        </a>
+    </div>
+
+    <!-- Tabla de Contenido -->
+    <div class="main-card">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Docente</th>
+                        <th>Especialidad</th>
+                        <th>Contacto</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Profesore) {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle me-3 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-weight: 700;">
+                                        @item.Nombre.Substring(0,1)
+                                    </div>
+                                    <div>
+                                        <div class="teacher-name">@item.Nombre @item.Apellido</div>
+                                        <div class="small text-muted">ID: #@item.IdProfesor</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">@item.Especialidad</span>
+                            </td>
+                            <td>
+                                <div class="small"><i class="bi bi-envelope me-1"></i> @item.Correo</div>
+                                <div class="small"><i class="bi bi-telephone me-1"></i> @item.Telefono</div>
+                            </td>
+                            <td class="text-center">
+                                @if (item.Estado?.ToString() == "1") {
+                                    <span class="badge-status bg-success text-white text-uppercase">Activo</span>
+                                } else {
+                                    <span class="badge-status bg-warning text-dark text-uppercase">Inactivo</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="pe-3">
+                                    <a asp-page="./Edit" asp-route-id="@item.IdProfesor" class="action-btn btn-edit" title="Editar">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a asp-page="./Details" asp-route-id="@item.IdProfesor" class="action-btn btn-details" title="Detalles">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                    <a asp-page="./Delete" asp-route-id="@item.IdProfesor" class="action-btn btn-delete" title="Eliminar">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
